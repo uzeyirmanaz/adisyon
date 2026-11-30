@@ -1,0 +1,242 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "public": {
+      ".read": true,
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))"
+    },
+    "state": {
+      ".read": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))",
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))"
+    },
+    "adminState": {
+      ".read": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))"
+    },
+    "inbox": {
+      ".read": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      "$id": {
+        ".write": "(((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true)) && !data.exists() && newData.exists()) || ((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+        ".validate": "newData.hasChildren(['k','v','ts'])",
+        "k": {
+          ".validate": "newData.isString() && newData.val().matches(/^(saleLog|payLog|waiveLog|colLog|cancelLog|auditLog)$/)"
+        },
+        "v": {
+          ".validate": "newData.hasChildren()"
+        },
+        "ts": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "kitchen": {
+      ".read": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))",
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))"
+    },
+    "customerOrders": {
+      ".read": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))",
+      "$id": {
+        ".read": "auth != null",
+        ".write": "(auth != null && !data.exists() && newData.exists() && (root.child('qrCfg').child('strict').val() !== true || (newData.child('k').isString() && newData.child('k').val() === root.child('tableSecrets').child(newData.child('table').val()).val() && root.child('tableSessions').child(newData.child('table').val()).child('exp').val() > now))) || ((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))",
+        ".validate": "newData.hasChildren(['table','label','ts','status','items'])",
+        "table": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12"
+        },
+        "label": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() >= now - 172800000 && newData.val() <= now + 172800000"
+        },
+        "note": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val().matches(/^(bekliyor|onaylandi|reddedildi)$/) && (newData.val() === 'bekliyor' || ((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true)))"
+        },
+        "items": {
+          ".validate": "newData.hasChildren()",
+          "$i": {
+            ".validate": "$i.matches(/^([0-9]|[1-3][0-9])$/) && newData.hasChildren(['name','unit','qty'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 120"
+            },
+            "unit": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+            },
+            "qty": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 50"
+            },
+            "sub": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        },
+        "k": {
+          ".validate": "newData.isString() && newData.val().length <= 32"
+        }
+      }
+    },
+    "calls": {
+      ".read": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))",
+      "$id": {
+        ".write": "(auth != null && !data.exists() && newData.exists() && (root.child('qrCfg').child('strict').val() !== true || (newData.child('k').isString() && newData.child('k').val() === root.child('tableSecrets').child(newData.child('table').val()).val()))) || ((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))",
+        ".validate": "newData.hasChildren(['table','label','type','ts'])",
+        "table": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12"
+        },
+        "label": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "type": {
+          ".validate": "newData.isString() && newData.val().matches(/^(garson|hesap)$/)"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() >= now - 172800000 && newData.val() <= now + 172800000"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "k": {
+          ".validate": "newData.isString() && newData.val().length <= 32"
+        }
+      }
+    },
+    "staffDir": {
+      ".read": "(auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true)",
+      ".write": "(auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true)",
+      "$h": {
+        ".read": "auth != null"
+      }
+    },
+    "staffMeta": {
+      ".read": true,
+      "ready": {
+        ".write": "(auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true)"
+      },
+      "legacyOn": {
+        ".write": "(auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true)"
+      },
+      "ownerHint": {
+        ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+        ".validate": "newData.isString() && newData.val().length <= 120 && newData.val().matches(/^.{1,2}\\*\\*\\*@[^ ]+$/)"
+      }
+    },
+    "staffVer": {
+      ".read": true,
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      "$n": {
+        ".validate": "newData.isNumber()"
+      }
+    },
+    "staffRoles": {
+      ".read": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "featureRequests": {
+      ".read": "(auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true)",
+      "$id": {
+        ".write": "(((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true)) && !data.exists() && newData.exists()) || (auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true)",
+        ".validate": "newData.hasChildren(['ts','user','q'])",
+        "ts": {
+          ".validate": "newData.isNumber()"
+        },
+        "user": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "role": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "q": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "s": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "qrCfg": {
+      ".read": true,
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      ".validate": "newData.hasChildren(['strict'])",
+      "strict": {
+        ".validate": "newData.isBoolean()"
+      },
+      "hours": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 24"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "tableSecrets": {
+      ".read": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))",
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      "$n": {
+        ".validate": "newData.isString() && newData.val().length >= 8 && newData.val().length <= 32"
+      }
+    },
+    "tableSessions": {
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffRoles').child(auth.uid).child('ad').exists() && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('staffMeta').child('legacyOn').val() === true))",
+      "$n": {
+        ".read": "auth != null",
+        "exp": {
+          ".validate": "newData.isNumber()"
+        },
+        "man": {
+          ".validate": "newData.isNumber() || newData.isBoolean()"
+        },
+        "off": {
+          ".validate": "newData.isNumber() || newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "menuBgMeta": {
+      ".read": true,
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      ".validate": "newData.hasChildren(['ver','kind'])",
+      "ver": {
+        ".validate": "newData.isNumber()"
+      },
+      "kind": {
+        ".validate": "newData.isString() && newData.val().matches(/^(image|video)$/)"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "menuBg": {
+      ".read": true,
+      ".write": "((auth != null && auth.token.email === 'uzeyirmanaz@gmail.com' && auth.token.email_verified === true) || (auth != null && root.child('staffRoles').child(auth.uid).child('owner').val() === true && root.child('staffRoles').child(auth.uid).child('blocked').val() !== true))",
+      ".validate": "newData.hasChildren(['data'])",
+      "data": {
+        ".validate": "newData.isString() && newData.val().length <= 3400000"
+      },
+      "poster": {
+        ".validate": "newData.isString() && newData.val().length <= 300000"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}
